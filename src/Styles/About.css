@@ -640,6 +640,10 @@
     .aboutContainer {
         padding-top: calc(5vh + 46.464px - 24px);
     }
+
+    .aboutBaseline {
+        border-top: 0;
+    }
 }
 
 @keyframes aboutMobileBlurbReveal {
