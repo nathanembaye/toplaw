@@ -37,9 +37,8 @@ function Profile() {
 
               <div className="tobiasCredentialGroup">
                 <h2>Admitted</h2>
-                <p><span>Ontario </span><span className="tobiasCredentialMuted">(2012)</span></p>
+                <p><span>Ontario, </span><span className="tobiasCredentialMuted">2012</span></p>
               </div>
-
             </div>
           </section>
 

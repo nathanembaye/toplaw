@@ -203,30 +203,30 @@ function Form() {
 
                     <div className="nameRow">
                       <div className="nameEntry">
-                        <p className="nameText">First Name</p>
-                        <input className="nameInput" placeholder="John" name="firstName" onChange={handleChange} value={formData.firstName}/>
+                        <label className="nameText" htmlFor="contactFirstName">First Name <span className="requiredMark" aria-hidden="true">*</span></label>
+                        <input id="contactFirstName" className="nameInput" placeholder="John" name="firstName" onChange={handleChange} value={formData.firstName} required />
                       </div>
                       <div className="nameEntry">
-                        <p className="nameText">Last Name</p>
-                        <input className="nameInput" placeholder="Doe" name="lastName" onChange={handleChange} value={formData.lastName}/>
+                        <label className="nameText" htmlFor="contactLastName">Last Name <span className="requiredMark" aria-hidden="true">*</span></label>
+                        <input id="contactLastName" className="nameInput" placeholder="Doe" name="lastName" onChange={handleChange} value={formData.lastName} required />
                       </div>
                     </div>
 
 
                     <div className="emailEntry">
-                      <p className="emailText">Email Address</p>
-                      <input className="emailInput" placeholder="johndoe@gmail.com" name="email" onChange={handleChange} value={formData.email}/>
+                      <label className="emailText" htmlFor="contactEmail">Email Address <span className="requiredMark" aria-hidden="true">*</span></label>
+                      <input id="contactEmail" className="emailInput" type="email" placeholder="johndoe@gmail.com" name="email" onChange={handleChange} value={formData.email} required />
                     </div>
 
                     <div className="phoneEntry">
-                      <p className="phoneText">Phone Number</p>
-                      <input type="tel" className="phoneInput" placeholder="123-456-7890" name="phoneNumber" onChange={handleChange} value={formData.phoneNumber}/>
+                      <label className="phoneText" htmlFor="contactPhone">Phone Number <span className="requiredMark" aria-hidden="true">*</span></label>
+                      <input id="contactPhone" type="tel" className="phoneInput" placeholder="123-456-7890" name="phoneNumber" onChange={handleChange} value={formData.phoneNumber} required />
                     </div>
 
 
                     <div className="messageEntry">
-                      <p className="messageText">Message</p>
-                      <textarea className="messageInput" placeholder="Hello, my name is John and I'm looking for representation..." name="message" onChange={handleChange} value={formData.message}/>
+                      <label className="messageText" htmlFor="contactMessage">Message <span className="requiredMark" aria-hidden="true">*</span></label>
+                      <textarea id="contactMessage" className="messageInput" placeholder="Hello, my name is John and I'm looking for representation..." name="message" onChange={handleChange} value={formData.message} required />
                     </div>
 
                     <button className="getInTouchButton">

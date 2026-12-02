@@ -36,7 +36,7 @@ function Menu(props: any) {
           <a className={active ? "menuTitleActive" : "menuTitle"} href="/"></a>
         </div>
         <div className="menuOptions">
-          <a className={active ? "menuLinksActive" : "menuLinks"} onClick={() => menuClick("landing")}></a>
+          <a className={active ? "menuLinksActive" : "menuLinks"} onClick={() => menuClick("about")}></a>
           <a className={active ? "menuLinksActive" : "menuLinks"} onClick={() => menuClick("services")}></a>
           <a className={active ? "menuLinksActive" : "menuLinks"} onClick={() => menuClick("team")}></a>
           <a className={active ? "menuLinksActive" : "menuLinks"} onClick={() => menuClick("contact")}></a>

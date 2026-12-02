@@ -28,9 +28,12 @@ function Footer() {
         <Link
           className="footerBrand"
           to="/"
-          state={location.pathname === '/' ? undefined : { scrollTo: 'landing' }}
+          state={location.pathname === '/' ? undefined : { scrollTo: 'about' }}
           aria-label="TOP LAW home"
-          onClick={location.pathname === '/' ? (event) => scrollToSection(event, 'home') : undefined}
+          onClick={location.pathname === '/' ? (event) => {
+            event.preventDefault();
+            document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+          } : undefined}
         >
           <img className="footerBrandTitle" src={logo} alt="Top Law" />
         </Link>

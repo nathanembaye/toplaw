@@ -1,227 +1,698 @@
-
 .aboutContainer {
-    background-color: #152621;
-    min-height: 100vh;
-    max-width: 100vw;
-
+    position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    container-type: inline-size;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(112px, 14vh, 148px) clamp(24px, 7vw, 112px) 0;
+    color: #F2F1ED;
+    background: #152621;
 }
 
 .aboutLayout {
     display: grid;
-    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 0;
-    padding: 64px clamp(24px, 8vw, 120px);
-    width: min(1200px, 100%);
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    align-items: stretch;
+    gap: clamp(48px, 7vw, 112px);
+    width: min(1320px, 100%);
+    flex: 1;
+    margin: 0 auto;
+    padding: 24px 0 42px;
+}
 
+.aboutBaseline {
+    display: flex;
+    width: min(1320px, 100%);
+    min-height: 62px;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    gap: 16px 28px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(220, 203, 179, 0.15);
+    color: #8E9B94;
+    font-family: 'Jost', Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
 }
 
 .aboutContent {
+    width: 100%;
+    max-width: 760px;
+}
+
+.aboutEyebrow {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    max-width: 650px;
-    width: 100%;
-    transform: translateX(-40px);
-
-}
-
-.aboutHeading {
-    position: relative;
-    left: 40px;
-    z-index: 2;
-
-}
-
-.aboutImageWrapper {
-    position: relative;
-    width: 100%;
-    margin-bottom: 30px;
-
-}
-
-.aboutTitle {
-    position: relative;
-    margin: 0 -220px 0 0;
-  font-family: 'Nanum Myeongjo', serif;
-  
-
-    color: white;
+    align-items: center;
+    gap: 13px;
+    margin: 0 0 22px;
+    color: #DCCBB3;
     font-family: 'Jost', Arial, Helvetica, sans-serif;
-    font-size: clamp(36px, 5vw, 72px);
-    font-weight: 300;
-    line-height: 1.1;
-    width: calc(100% + 220px);
-    max-width: 900px;
-    pointer-events: none;
-
-}
-
-.aboutSubtitle {
-    width: 80%;
-    margin: 12px 0 0;
-    color: #dccbb3;
-    font-family: 'Jost', Arial, Helvetica, sans-serif;
-    font-size: 18px;
-    font-weight: 300;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
     line-height: 1.5;
-
+    text-transform: uppercase;
 }
 
-.personImage {
-    width: 25vw;
-    min-width: 310px;
-    height: 60vh;
-    min-height: 360px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-
+.aboutEyebrowRule {
+    display: inline-block;
+    width: 34px;
+    height: 1px;
+    background: #DCCBB3;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: aboutEyebrowRuleExtend 650ms ease 0ms both;
 }
 
-.aboutBlurb {
-    font-weight: 300;
-    font-family: 'Jost', Arial, Helvetica, sans-serif;
-    font-size: clamp(16px, 1.5vw, 20px);
-    color: white;
-    opacity: 0.8;
-    text-align: left;
-    line-height: 130%;
-    margin: 0;
-    width: 100%;
-
+.aboutEyebrowText {
+    display: inline-block;
+    opacity: 0;
+    transform: translateX(-8px);
+    animation: aboutEyebrowTextEnter 850ms cubic-bezier(0.19, 1, 0.22, 1) 0ms both;
 }
 
-@media (min-width: 1019px) {
-    .aboutBlurb {
-        font-size: 17px;
+@keyframes aboutEyebrowRuleExtend {
+    to {
+        transform: scaleX(1);
     }
 }
 
-.aboutBlurb1 {
-    display: none;
-
+@keyframes aboutEyebrowTextEnter {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
-.aboutBlurb2 {
-    display: none;
+.aboutTitle {
+    margin: 0;
+    color: #FFF;
+    font-family: 'Nanum Myeongjo', Georgia, serif;
+    font-size: clamp(48px, 6.4vw, 88px);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+}
 
+.aboutTitleLine {
+    display: block;
+    overflow: hidden;
+}
+
+.aboutTitleLineText {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: aboutTitleReveal 1100ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.aboutTitleLine:nth-child(2) .aboutTitleLineText {
+    animation-delay: 160ms;
+}
+
+@keyframes aboutTitleReveal {
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aboutTitleLineText,
+    .aboutSubtitleText,
+    .aboutBioActions,
+    .aboutPortrait,
+    .aboutEyebrow,
+    .aboutEyebrowRule,
+    .aboutEyebrowText {
+        transform: none;
+        animation: none;
+        opacity: 1;
+    }
+}
+
+.aboutSubtitle {
+    overflow: hidden;
+    max-width: 640px;
+    margin: 23px 0 27px;
+    color: #8E9B94;
+    font-family: 'Jost', Arial, Helvetica, sans-serif;
+    font-size: clamp(11px, 1vw, 13px);
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.aboutSubtitleText {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: aboutTitleReveal 850ms cubic-bezier(0.19, 1, 0.22, 1) 350ms both;
+}
+
+.aboutBlurb {
+    width: 100%;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: 'Jost', Arial, Helvetica, sans-serif;
+    font-size: clamp(16px, 1.4cqw, 17px);
+    font-weight: 300;
+    font-style: normal;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+.aboutBlurb > p {
+    margin: 0 0 13px;
+}
+
+.aboutBlurb > p:last-child {
+    margin-bottom: 0;
+}
+
+.aboutBlurb {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: aboutBioActionsReveal 850ms cubic-bezier(0.19, 1, 0.22, 1) 600ms both;
+}
+
+@keyframes aboutBioActionsReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.aboutActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px 30px;
+    margin-top: 34px;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: aboutBioActionsReveal 850ms cubic-bezier(0.19, 1, 0.22, 1) 800ms both;
+}
+
+.aboutPrimaryAction {
+    display: inline-flex;
+    height: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 0 27px;
+    border: 1px solid #B5A696;
+    border-radius: 999px;
+    color: #061612;
+    background: #B5A696;
+    font-family: 'Jost', Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.aboutPrimaryActionArrow {
+    display: block;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+    transition: transform 180ms ease;
+}
+
+.aboutPrimaryAction:hover .aboutPrimaryActionArrow,
+.aboutPrimaryAction:focus-visible .aboutPrimaryActionArrow {
+    transform: translate(2px, -2px);
 }
 
 .aboutLink {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 30px;
+    gap: 10px;
+    color: #DCCBB3;
     font-family: 'Jost', Arial, Helvetica, sans-serif;
-    font-weight: 300;
-    color: #dccbb3;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-decoration: none;
+    text-transform: uppercase;
+    transition: color 180ms ease;
 }
 
-.aboutLinkText {
-    text-decoration: underline;
-    text-decoration-thickness: 0.5px;
-    text-underline-offset: 6px;
-}
-
-.aboutLinkArrow {
+.aboutLink > span[aria-hidden="true"] {
+    align-self: center;
     font-size: 18px;
     line-height: 1;
+    transform: translateY(-1px);
+    transition: transform 180ms ease;
 }
 
-.aboutLink:hover {
-    color: #dccbb3;
+.aboutLink:hover > span[aria-hidden="true"] {
+    transform: translate(4px, -1px);
+}
+
+@media (min-width: 1019px) and (max-width: 1199px) {
+    .aboutActions {
+        flex-wrap: nowrap;
+        column-gap: 16px;
+    }
+
+    .aboutPrimaryAction {
+        flex-shrink: 0;
+        padding-inline: 18px;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+    }
+
+    .aboutLink {
+        flex-shrink: 0;
+        gap: 8px;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+    }
+
+    .aboutLink > span[aria-hidden="true"] {
+        font-size: 16px;
+    }
+}
+
+.aboutPortrait {
+    position: relative;
+    display: flex;
+    align-self: stretch;
+    width: 100%;
+    max-width: 470px;
+    margin: 0;
+    justify-self: end;
+    transform: translateY(-24px);
+    opacity: 0;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+    --duration-fast: 150ms;
+    --duration-base: 240ms;
+    --duration-slow: 520ms;
+    --duration-reveal: 700ms;
+    animation: fade-in 1.4s var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+}
+
+@keyframes fade-in {
+    to {
+        opacity: 1;
+    }
+}
+
+.personImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: center 78%;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 900px) {
+    .aboutContainer {
+        min-height: auto;
+        padding: 112px 28px 0;
+    }
+
+    .aboutLayout {
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+        gap: 36px;
+    }
+
+    .aboutTitle {
+        font-size: clamp(46px, 7vw, 68px);
+    }
+
+    .aboutBaseline {
+        min-height: 62px;
+    }
 }
 
 @media (max-width: 1018px) {
     .aboutContainer {
-        align-items: flex-start;
+        padding-left: 0;
+        padding-right: 0;
     }
 
     .aboutLayout {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding: 48px 24px;
+        display: grid;
+        width: min(640px, 100%);
         max-width: 640px;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "eyebrow"
+            "intro"
+            "portrait"
+            "continuation"
+            "final"
+            "actions";
+        gap: 0;
+        padding-right: 24px;
+        padding-left: 24px;
         box-sizing: border-box;
         margin-inline: auto;
     }
 
+    .aboutContent,
+    .aboutBioActions,
+    .aboutBlurb {
+        display: contents;
+    }
+
     .aboutTitle {
-        margin: 0;
-        width: 100%;
-        max-width: 100%;
-        font-size: clamp(36px, 10vw, 58px);
-        text-align: left;
+        grid-area: title;
+        margin-bottom: 18px;
+    }
+
+    .aboutEyebrow {
+        grid-area: eyebrow;
+        margin-bottom: 21px;
     }
 
     .aboutSubtitle {
-        width: 100%;
-        margin: 12px 0 0;
-        text-align: left;
-    }
-
-    .aboutHeading {
-        left: 0;
-        margin-bottom: 12px;
-    }
-
-    .aboutContent {
-        max-width: none;
-        align-items: center;
-        transform: none;
-    }
-
-    .aboutImageWrapper {
-        display: flex;
-        justify-content: center;
-        margin-bottom: 30px;
-    }
-
-    .personImage {
-        width: 100%;
-        min-width: 0;
-        height: 52vh;
-        margin-inline: auto;
-        object-position: center center;
-    }
-
-    .aboutBlurb {
-        text-align: center;
-    }
-
-    .aboutBlurb1 {
-        text-align: left;
-    }
-
-    .aboutBlurb2 {
-        text-align: left;
-    }
-
-    .aboutBlurb1,
-    .aboutBlurb2 {
-        display: block;
-    }
-
-    .aboutBlurb1 {
-        margin-bottom: 30px;
-    }
-
-    .aboutContent > .aboutBlurb:not(.aboutBlurb1):not(.aboutBlurb2) {
         display: none;
     }
 
-    .aboutLink {
-        align-self: flex-start;
+    .aboutBlurbIntro,
+    .aboutBlurbContinuation,
+    .aboutBlurbFinal {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .aboutBlurbIntro {
+        grid-area: intro;
+    }
+
+    .aboutBlurb > .aboutBlurbContinuation {
+        grid-area: continuation;
+        margin-top: 30px;
+    }
+
+    .aboutBlurb > .aboutBlurbFinal {
+        grid-area: final;
+        margin-top: 13px;
+    }
+
+    .aboutBlurb > p {
+        margin-bottom: 0;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: aboutBioActionsReveal 850ms cubic-bezier(0.19, 1, 0.22, 1) 600ms both;
+    }
+
+    .aboutActions {
+        grid-area: actions;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: aboutBioActionsReveal 850ms cubic-bezier(0.19, 1, 0.22, 1) 800ms both;
+    }
+
+    .aboutBaseline {
+        width: min(592px, calc(100% - 48px));
+    }
+
+    .aboutPortrait {
+        grid-area: portrait;
+        width: 100%;
+        max-width: none;
+        justify-self: center;
+        margin-top: 30px;
+        transform: none;
     }
 }
 
-@media (max-width: 690px) {
+@media (min-width: 768px) {
+    .aboutContainer {
+        padding-top: calc(var(--desktop-navigation-height) + 10vh - 24px);
+    }
+}
+
+@media (max-width: 680px) {
+    .aboutContainer {
+        padding: 104px 0 0;
+    }
+
+    .aboutLayout {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "eyebrow"
+            "intro"
+            "portrait"
+            "continuation"
+            "final"
+            "actions";
+        gap: 0;
+        padding-bottom: 48px;
+    }
+
+    .aboutContent,
+    .aboutBioActions,
+    .aboutBlurb {
+        display: contents;
+    }
+
+    .aboutEyebrow {
+        grid-area: eyebrow;
+    }
+
+    .aboutTitle {
+        grid-area: title;
+    }
+
+    .aboutSubtitle {
+        grid-area: subtitle;
+        display: none;
+    }
+
+    .aboutBlurbIntro,
+    .aboutBlurbContinuation,
+    .aboutBlurbFinal {
+        width: 100%;
+        color: rgba(255, 255, 255, 0.82);
+        font-family: 'Jost', Arial, Helvetica, sans-serif;
+        font-size: clamp(16px, 1.4cqw, 17px);
+        font-weight: 300;
+        font-style: normal;
+        line-height: 1.3;
+        letter-spacing: 0;
+    }
+
+    .aboutBlurb > p {
+        margin-bottom: 0;
+    }
+
+    .aboutBlurbIntro {
+        grid-area: intro;
+    }
+
+    .aboutBlurb > .aboutBlurbContinuation {
+        grid-area: continuation;
+        margin-top: 30px;
+    }
+
+    .aboutBlurb > .aboutBlurbFinal {
+        grid-area: final;
+        margin-top: 13px;
+    }
+
+    .aboutBlurb > .aboutBlurbIntro,
+    .aboutBlurb > .aboutBlurbContinuation,
+    .aboutBlurb > .aboutBlurbFinal {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: aboutMobileBlurbReveal 850ms cubic-bezier(0.19, 1, 0.22, 1) 100ms both;
+    }
+
+    .aboutActions {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: aboutBioActionsReveal 850ms cubic-bezier(0.19, 1, 0.22, 1) 300ms both;
+    }
+
+    .aboutActions {
+        grid-area: actions;
+    }
+
+    .aboutLink {
+        text-decoration: none;
+    }
+
+    .aboutLinkText {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .aboutEyebrow {
+        margin-bottom: 21px;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+    }
+
+    .aboutTitle {
+        font-size: clamp(44px, 12vw, 64px);
+    }
+
+    .aboutSubtitle {
+        margin: 0 0 17px;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+    }
+
+    .aboutSubtitleText {
+        animation-delay: 100ms;
+    }
+
+    .aboutActions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 21px;
+        margin-top: 27px;
+    }
+
+    .aboutLink {
+        order: 1;
+        align-self: center;
+    }
+
+    .aboutPrimaryAction {
+        order: 2;
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .aboutPortrait {
+        grid-area: portrait;
+        width: 100%;
+        max-width: none;
+        margin-top: 30px;
+        transform: none;
+    }
+
     .personImage {
-        height: min(80vh, calc(52vh - 30vw + 207px));
+        height: min(115vw, 560px);
+        min-height: 360px;
+        border-radius: 4px;
+        object-position: center 25%;
+    }
+
+    .aboutBaseline {
+        min-height: 1px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+    }
+}
+
+@media (min-width: 681px) {
+    .aboutLinkText {
+        display: inline-block;
+        position: relative;
+        text-decoration: none;
+    }
+
+    .aboutLinkText::after {
+        position: absolute;
+        right: 0;
+        bottom: -3px;
+        left: 0;
+        height: 1px;
+        background: currentColor;
+        content: '';
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 500ms cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .aboutLink:hover .aboutLinkText::after,
+    .aboutLink:focus-visible .aboutLinkText::after {
+        transform: scaleX(1);
+    }
+}
+
+@media (max-width: 767px) {
+    .aboutContainer {
+        padding-top: calc(5vh + 46.464px - 24px);
+    }
+}
+
+@keyframes aboutMobileBlurbReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aboutBlurbIntro,
+    .aboutBlurbContinuation,
+    .aboutBlurbFinal,
+    .aboutActions {
+        transform: none;
+        animation: none;
+    }
+
+    .aboutBlurb {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+
+    .aboutBlurbIntro,
+    .aboutBlurbContinuation,
+    .aboutBlurbFinal {
+        opacity: 1;
+    }
+
+    .aboutActions {
+        opacity: 1;
+    }
+
+    .aboutPrimaryAction,
+    .aboutLink,
+    .aboutLink span {
+        transition: none;
+    }
+
+    .aboutPrimaryActionArrow {
+        transition: none;
+    }
+
+    .aboutPrimaryAction:hover .aboutPrimaryActionArrow,
+    .aboutPrimaryAction:focus-visible .aboutPrimaryActionArrow {
+        transform: none;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 681px) {
+    .aboutLinkText::after {
+        transition: none;
     }
 }

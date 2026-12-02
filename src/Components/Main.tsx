@@ -41,7 +41,7 @@ const desktopMenuSections = [
   ['contact', 'Contact'],
 ];
 
-const homeSectionOrder = ['landing', 'about', 'cases', 'services', 'contact', 'media'];
+const homeSectionOrder = ['about', 'cases', 'services', 'contact', 'media'];
 
 const practiceAreaPaths = [
   '/services/bail-hearings',
@@ -118,9 +118,7 @@ function SectionNavigation() {
   const isContactPage = location.pathname === '/contact';
   const isCaseLibraryPage = location.pathname === '/case-library';
   const isPracticeAreaPage = practiceAreaPaths.includes(location.pathname);
-  const [showSectionMenu, setShowSectionMenu] = useState(false);
-  const [hasShownSectionMenu, setHasShownSectionMenu] = useState(false);
-  const [activeSection, setActiveSection] = useState('landing');
+  const [activeSection, setActiveSection] = useState('about');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileMenuClosing, setIsMobileMenuClosing] = useState(false);
   const [isMobileServicesExpanded, setIsMobileServicesExpanded] = useState(false);
@@ -201,32 +199,6 @@ function SectionNavigation() {
       }
     };
   }, [isMobileMenuOpen]);
-
-  useEffect(() => {
-    if (isTobiasPage || isContactPage || isCaseLibraryPage || isPracticeAreaPage) {
-      setShowSectionMenu(true);
-      setHasShownSectionMenu(true);
-      return;
-    }
-    if (!isMainPage) {
-      setShowSectionMenu(false);
-      return;
-    }
-
-    setShowSectionMenu(false);
-    setHasShownSectionMenu(false);
-    const homeSection = document.getElementById('landing');
-    if (!homeSection) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      const shouldShowMenu = entry.intersectionRatio <= 0.5;
-      if (shouldShowMenu) setHasShownSectionMenu(true);
-      setShowSectionMenu(shouldShowMenu);
-    }, { threshold: [0, 0.5, 1] });
-
-    observer.observe(homeSection);
-    return () => observer.disconnect();
-  }, [isMainPage, isTobiasPage, isContactPage, isCaseLibraryPage, isPracticeAreaPage]);
 
   useEffect(() => {
     if (!isMainPage) return;
@@ -370,27 +342,23 @@ function SectionNavigation() {
     }, 100);
   };
 
-  const isVisible = isTobiasPage || isContactPage || isCaseLibraryPage || isPracticeAreaPage || showSectionMenu;
-  const navClassName = `homeSectionMenu${isVisible ? ' homeSectionMenu--visible' : hasShownSectionMenu ? ' homeSectionMenu--hidden' : ''}${isMobileMenuOpen ? ' homeSectionMenu--mobile-open' : ''}${isMobileMenuClosing ? ' homeSectionMenu--mobile-closing' : ''}`;
+  const navClassName = `homeSectionMenu homeSectionMenu--visible${isMobileMenuOpen ? ' homeSectionMenu--mobile-open' : ''}${isMobileMenuClosing ? ' homeSectionMenu--mobile-closing' : ''}`;
 
   return (
     <nav
       ref={menuRef}
       className={navClassName}
       aria-label="Page sections"
-      aria-hidden={!isVisible}
-      inert={!isVisible}
+      aria-hidden={false}
+      inert={false}
     >
       <div className="homeSectionMenuHeader">
         <Link
           className="homeSectionMenuBrand"
           to="/"
-          state={!isMainPage ? { scrollTo: 'landing' } : undefined}
+          state={!isMainPage ? { scrollTo: 'about' } : undefined}
           aria-label="TOP LAW home"
-          onClick={isMainPage ? (event) => {
-            event.preventDefault();
-            document.getElementById('landing')?.scrollIntoView({ behavior: 'smooth' });
-          } : undefined}
+          onClick={isMainPage ? () => window.location.reload() : undefined}
         >
           <picture>
             <source media="(min-width: 768px)" srcSet={desktopNavLogo} />
