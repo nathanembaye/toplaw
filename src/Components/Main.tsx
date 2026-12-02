@@ -358,7 +358,15 @@ function SectionNavigation() {
           to="/"
           state={!isMainPage ? { scrollTo: 'about' } : undefined}
           aria-label="TOP LAW home"
-          onClick={isMainPage ? () => window.location.reload() : undefined}
+          onClick={isMainPage ? (event) => {
+            event.preventDefault();
+            document.body.style.overflow = '';
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            window.scrollTo(0, 0);
+            window.location.reload();
+          } : undefined}
         >
           <picture>
             <source media="(min-width: 768px)" srcSet={desktopNavLogo} />
