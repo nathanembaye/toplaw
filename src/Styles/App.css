@@ -576,9 +576,8 @@
     right: 0;
     bottom: 0;
     left: 0;
-    height: 0.5px;
-    background-color: #F2F1ED;
-    opacity: 0.5;
+    height: 1px;
+    background-color: rgba(220, 203, 179, 0.15);
   }
 
   .homeSectionMenu--mobile-open > .homeMobileServicesRow.isExpanded {
@@ -686,9 +685,8 @@
     right: 0;
     bottom: 0;
     left: 0;
-    height: 0.5px;
-    background-color: #F2F1ED;
-    opacity: 0.5;
+    height: 1px;
+    background-color: rgba(220, 203, 179, 0.15);
     content: '';
     pointer-events: none;
   }
@@ -704,9 +702,8 @@
     right: 0;
     bottom: 6.6px;
     left: 0;
-    height: 0.5px;
-    background-color: #F2F1ED;
-    opacity: 0.5;
+    height: 1px;
+    background-color: rgba(220, 203, 179, 0.15);
   }
 
   .homeSectionMenu--mobile-open .homeSectionMenuFooter {
