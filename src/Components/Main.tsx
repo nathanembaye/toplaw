@@ -448,23 +448,39 @@ function SectionNavigation() {
         </div>
       ) : !isDesktopMenu && id === 'services' ? (
         <React.Fragment key={id}>
-          <button
-            type="button"
-            ref={(element) => { menuLabelRefs.current[index] = element?.querySelector<HTMLSpanElement>('.homeSectionMenuLabel') ?? null; }}
-            className={`homeMobileServicesToggle${activeMenuSection === id ? ' homeSectionMenuActive' : ''}`}
-            aria-current={activeMenuSection === id ? 'location' : undefined}
-            aria-expanded={isMobileServicesExpanded}
-            aria-controls="mobile-service-links"
-            onClick={() => setIsMobileServicesExpanded((expanded) => !expanded)}
-          >
-            <span className="homeSectionMenuNumber">{String(index + 1).padStart(2, '0')}</span>
-            <span className="homeMobileServicesLabelGroup">
+          <div className={`homeMobileServicesRow${isMobileServicesExpanded ? ' isExpanded' : ''}`}>
+            <Link
+              ref={(element) => { menuLabelRefs.current[index] = element?.querySelector<HTMLSpanElement>('.homeSectionMenuLabel') ?? null; }}
+              className={`homeMobileServicesLink${activeMenuSection === id ? ' homeSectionMenuActive' : ''}`}
+              to="/"
+              state={{ scrollTo: 'services' }}
+              aria-current={activeMenuSection === id ? 'location' : undefined}
+              onClick={(event) => {
+                setIsMobileServicesExpanded(false);
+                if (isMainPage) {
+                  event.preventDefault();
+                  goToSection('services');
+                } else {
+                  closeMobileMenu();
+                }
+              }}
+            >
               <span className="homeSectionMenuLabel">{label}</span>
+            </Link>
+            <button
+              type="button"
+              className="homeMobileServicesToggle"
+              aria-label={`${isMobileServicesExpanded ? 'Collapse' : 'Expand'} service links`}
+              aria-expanded={isMobileServicesExpanded}
+              aria-controls="mobile-service-links"
+              onClick={() => setIsMobileServicesExpanded((expanded) => !expanded)}
+            >
               <svg className={`homeMobileServicesIndicator${isMobileServicesExpanded ? ' isExpanded' : ''}`} viewBox="0 0 18 18" aria-hidden="true" focusable="false">
                 <path d="m4.5 6.75 4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </span>
-          </button>
+            </button>
+            <span className="homeSectionMenuNumber">{String(index + 1).padStart(2, '0')}</span>
+          </div>
           <nav
             className={`homeMobileServicesList${isMobileServicesExpanded ? ' isExpanded' : ''}`}
             aria-label="Service pages"
@@ -472,18 +488,6 @@ function SectionNavigation() {
             inert={!isMobileServicesExpanded}
           >
             <ul id="mobile-service-links">
-              <li>
-                <Link
-                  to="/"
-                  state={{ scrollTo: 'services' }}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    goToSection('services');
-                  }}
-                >
-                  All Services
-                </Link>
-              </li>
               {serviceMenuItems.map(([serviceLabel, path]) => (
                 <li key={path}>
                   <Link to={path} onClick={() => closeMobileMenu()}>{serviceLabel}</Link>
