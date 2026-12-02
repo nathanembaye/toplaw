@@ -435,7 +435,6 @@ function SectionNavigation() {
               }
             }}
           >
-            <span className="homeSectionMenuNumber">{String(index + 1).padStart(2, '0')}</span>
             <span className="homeSectionMenuLabel">{label}</span>
           </Link>
           <nav className="homeServicesDropdown" aria-label="Service pages" aria-hidden={!isServicesMenuOpen} inert={!isServicesMenuOpen}>
@@ -479,7 +478,6 @@ function SectionNavigation() {
                 <path d="m4.5 6.75 4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="homeSectionMenuNumber">{String(index + 1).padStart(2, '0')}</span>
           </div>
           <nav
             className={`homeMobileServicesList${isMobileServicesExpanded ? ' isExpanded' : ''}`}
@@ -505,7 +503,6 @@ function SectionNavigation() {
           aria-current={activeMenuSection === id ? 'location' : undefined}
           onClick={() => goToSection(id)}
         >
-          <span className="homeSectionMenuNumber">{String(index + 1).padStart(2, '0')}</span>
           <span className="homeSectionMenuLabel">{label}</span>
         </button>
       ))}
