@@ -70,6 +70,13 @@
 .contactCTAArrow {
   font-size: 18px;
   line-height: 1;
+  transform: translateY(-1px);
+  transition: transform 180ms ease;
+}
+
+.contactCTALink:hover .contactCTAArrow,
+.contactCTALink:focus-visible .contactCTAArrow {
+  transform: translate(4px, -1px);
 }
 
 .contactCTALink:focus-visible {
