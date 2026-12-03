@@ -112,6 +112,13 @@
     left: 100%;
     margin-left: 6px;
     text-decoration: none;
+    transform: translateY(-1px);
+    transition: transform 180ms ease;
+}
+
+.casesViewAll:hover .casesViewAllArrow,
+.casesViewAll:focus-visible .casesViewAllArrow {
+    transform: translate(4px, -1px);
 }
 
 .casesPeriodHeader {

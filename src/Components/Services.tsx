@@ -9,11 +9,6 @@ const services = [
     route: '/services/bail-hearings',
   },
   {
-    title: 'Criminal Appeals',
-    description: 'Challenging convictions and sentences with careful, thorough legal argument.',
-    route: '/services/criminal-appeals',
-  },
-  {
     title: 'Criminal Trials',
     description: 'Skilled courtroom advocacy to defend your rights from start to verdict.',
     route: '/services/criminal-trials',

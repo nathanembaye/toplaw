@@ -214,6 +214,13 @@
 .mediaExternalArrow {
     font-size: 12px;
     line-height: 1;
+    transform: translateY(-1px);
+    transition: transform 180ms ease;
+}
+
+.mediaCardLink:hover .mediaExternalArrow,
+.mediaCardLink:focus-visible .mediaExternalArrow {
+    transform: translate(4px, -1px);
 }
 
 .mediaPagination {

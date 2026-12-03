@@ -10,7 +10,6 @@ import ContactCTA from './Services/ContactCTA.tsx';
 import ContactPage from './Contact/Contact.tsx';
 import CaseLibrary from './CaseLibrary/CaseLibrary.tsx';
 import BailHearings from './Services/BailHearings.tsx';
-import CriminalAppeals from './Services/CriminalAppeals.tsx';
 import CriminalTrials from './Services/CriminalTrials.tsx';
 import ViolentOffences from './Services/ViolentOffences.tsx';
 import SexualOffences from './Services/SexualOffences.tsx';
@@ -45,7 +44,6 @@ const homeSectionOrder = ['about', 'cases', 'services', 'contact', 'media'];
 
 const practiceAreaPaths = [
   '/services/bail-hearings',
-  '/services/criminal-appeals',
   '/services/criminal-trials',
   '/services/violent-offences',
   '/services/sexual-offences',
@@ -54,7 +52,6 @@ const practiceAreaPaths = [
 
 const serviceMenuItems = [
   ['Bail Hearings', '/services/bail-hearings'],
-  ['Criminal Appeals', '/services/criminal-appeals'],
   ['Criminal Trials', '/services/criminal-trials'],
   ['Violent Offences', '/services/violent-offences'],
   ['Sexual Offences', '/services/sexual-offences'],
@@ -66,7 +63,6 @@ const pageTitles: Record<string, string> = {
   '/tobias': 'Tobias Okada-Phillips | Criminal Defence Lawyer | TOP Law',
   '/contact': 'Contact a Toronto Criminal Defence Lawyer | TOP Law',
   '/services/bail-hearings': 'Bail Hearing Lawyer in Toronto, Ontario | TOP Law',
-  '/services/criminal-appeals': 'Criminal Appeal Lawyer in Toronto, Ontario | TOP Law',
   '/services/criminal-trials': 'Criminal Trial Lawyer in Toronto, Ontario | TOP Law',
   '/services/violent-offences': 'Violent Crime Lawyer in Toronto, Ontario | TOP Law',
   '/services/sexual-offences': 'Sexual Offence Lawyer in Toronto, Ontario | TOP Law',
@@ -78,7 +74,6 @@ const pageDescriptions: Record<string, string> = {
   '/tobias': 'Learn about Tobias Okada-Phillips, founding partner and Toronto criminal defence lawyer representing clients in bail hearings, trials and appeals across Ontario.',
   '/contact': 'Contact TOP Law Criminal Defence in Toronto, Ontario to discuss bail hearings, criminal appeals or charges involving drug, sexual or violent offences.',
   '/services/bail-hearings': 'Facing a bail hearing in Toronto, Ontario? TOP Law provides strategic criminal defence representation for bail proceedings and release conditions.',
-  '/services/criminal-appeals': 'Appealing a criminal conviction or sentence in Toronto, Ontario? TOP Law provides strategic legal representation for criminal appeals and appellate proceedings.',
   '/services/criminal-trials': 'Facing criminal charges in Toronto, Ontario? TOP Law provides strategic trial representation, challenging evidence and protecting your rights in court.',
   '/services/violent-offences': 'Charged with assault or a violent offence in Toronto, Ontario? TOP Law provides strategic criminal defence representation for serious criminal allegations.',
   '/services/sexual-offences': 'Facing sexual assault or other sexual offence charges in Toronto, Ontario? TOP Law provides confidential, strategic criminal defence representation.',
@@ -262,6 +257,9 @@ function SectionNavigation() {
       underline.style.width = `${labelRect.width}px`;
       underline.classList.add('homeSectionMenuUnderline--visible');
       if (!underline.classList.contains('homeSectionMenuUnderline--ready') && readyFrame === null) {
+        // Commit the initial position before enabling transitions so the underline
+        // appears under the active label on load instead of animating from x=0.
+        underline.getBoundingClientRect();
         readyFrame = window.requestAnimationFrame(() => {
           underline.classList.add('homeSectionMenuUnderline--ready');
           readyFrame = null;
@@ -529,13 +527,11 @@ function Main() {
                 <Route path="/contact" element={<ContactPage />}/>
                 <Route path="/case-library" element={<CaseLibrary />}/>
                 <Route path="/services/bail-hearings" element={<BailHearings />}/>
-                <Route path="/services/criminal-appeals" element={<CriminalAppeals />}/>
                 <Route path="/services/criminal-trials" element={<CriminalTrials />}/>
                 <Route path="/services/violent-offences" element={<ViolentOffences />}/>
                 <Route path="/services/sexual-offences" element={<SexualOffences />}/>
                 <Route path="/services/drug-offences" element={<DrugOffences />}/>
                 <Route path="/bailhearings" element={<Navigate to="/services/bail-hearings" replace />}/>
-                <Route path="/criminalappeals" element={<Navigate to="/services/criminal-appeals" replace />}/>
                 <Route path="/criminaltrials" element={<Navigate to="/services/criminal-trials" replace />}/>
                 <Route path="/violentoffences" element={<Navigate to="/services/violent-offences" replace />}/>
                 <Route path="/sexualoffences" element={<Navigate to="/services/sexual-offences" replace />}/>

@@ -12,7 +12,6 @@ const footerLinks = [
 
 const serviceLinks = [
   ['Bail Hearings', '/services/bail-hearings'],
-  ['Criminal Appeals', '/services/criminal-appeals'],
   ['Criminal Trials', '/services/criminal-trials'],
   ['Drug Offences', '/services/drug-offences'],
   ['Sexual Offences', '/services/sexual-offences'],
