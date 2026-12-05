@@ -72,7 +72,7 @@ function Footer() {
               <a href="mailto:info@top-law.ca">info@top-law.ca</a>
             </div>
             <div className="footerContactItem">
-              <h2 className="footerColumnHeading">Visit</h2>
+              <h2 className="footerColumnHeading">Address</h2>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=439+University+Ave+Suite+No.+1200%2C+Toronto%2C+ON+M5G+1Y8"
                 target="_blank"
