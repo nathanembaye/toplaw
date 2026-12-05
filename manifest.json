@@ -1,11 +1,11 @@
 {
-    "short_name": "React App",
-    "name": "Create React App Sample",
+    "short_name": "TOP Law",
+    "name": "TOP Law Criminal Defence",
     "icons": [
       {
-        "src": "favicon.png",
-        "sizes": "180x180",
-        "type": "image/x-icon"
+        "src": "favicon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml"
       }
     ],
     "start_url": ".",
