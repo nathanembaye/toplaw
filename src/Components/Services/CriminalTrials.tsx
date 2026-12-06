@@ -164,6 +164,9 @@ function CriminalTrials() {
               </div>
             </section>
           ))}
+          <p className="bailHearingsDisclaimer">
+            The information on this page is provided for general informational purposes only and does not constitute legal advice. Every case is unique, and readers should consult a qualified criminal defence lawyer regarding their specific circumstances.
+          </p>
         </div>
         </div>
       </main>

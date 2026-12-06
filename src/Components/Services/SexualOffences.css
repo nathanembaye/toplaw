@@ -123,7 +123,7 @@
   padding-top: 48px;
 }
 
-.bailHearingsSection:last-child {
+.bailHearingsSection:last-of-type {
   border-bottom: 0;
 }
 
@@ -165,6 +165,18 @@
 
 .bailHearingsAnswer li + li {
   margin-top: 4px;
+}
+
+.bailHearingsDisclaimer {
+  max-width: 620px;
+  margin: 0 0 48px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(242, 241, 237, 0.22);
+  color: rgba(242, 241, 237, 0.62);
+  font-family: 'Jost', Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
 }
 
 @media (max-width: 760px) {
